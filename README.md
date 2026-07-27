@@ -1,6 +1,6 @@
 # Тестовое задание «ООО ПКО Филберт»
 
-Автоматизация сценария на [saucedemo.com](https://www.saucedemo.com) — публичном тестовом полигоне Sauce Labs.
+Автоматизация сценария на [saucedemo.com](https://www.saucedemo.com)
 
 ---
 
@@ -26,17 +26,15 @@
 
 ## Анализ сайта
 
-Сайт [saucedemo.com](https://www.saucedemo.com) — **React SPA без SSR**. Определено по следующим признакам в исходном HTML:
+Сайт [saucedemo.com](https://www.saucedemo.com)
 
-1. `<div id="root"></div>` — классическая точка монтирования React (`createRoot()`)
-2. `<noscript>You need to enable JavaScript to run this app.</noscript>` — прямое указание на client-side rendering
-3. `<script type="module" src="/assets/index-XyuNVFOR.js">` — единственный entry-point бандл с хешем в имени (типично для Vite/Rollup)
-4. `<link rel="stylesheet" href="/assets/index-Co7SA-g_.css">` — единственный CSS-бандл с хешем
-5. `<body>` не содержит серверного контента — ни ссылок, ни форм, ни текста
+1. `<noscript>You need to enable JavaScript to run this app.</noscript>` — прямое указание на client-side rendering
+2. `<script type="module" src="/assets/index-XyuNVFOR.js">` — единственный entry-point бандл с хешем в имени
+3. `<link rel="stylesheet" href="/assets/index-Co7SA-g_.css">` — единственный CSS-бандл с хешем
 
-**Вывод:** серверный рендеринг отсутствует, весь DOM создаётся на клиенте. `requests`/`httpx`/`curl` бесполезны — нужен полноценный браузерный движок.
+**Вывод:** весь DOM создаётся на клиенте. `requests`/`httpx`/`curl` бесполезны — нужен полноценный браузерный движок.
 
-**Защита от парсинга:** отсутствует. Это публичный тестовый сайт Sauce Labs, специально созданный для автоматизации тестирования. Никаких капч, WAF, rate-limit'ов.
+**Защита от парсинга:** отсутствует.
 
 ---
 
@@ -77,15 +75,6 @@ test_zadacha_pko_filbert/
 └── output/              # Артефакты (.pdf, .xlsx, .log)
 ```
 
----
-
-### Тестирование: только E2E vs unit + E2E
-
-**Только E2E:** медленно (~12 секунд), не ловит регрессии в Pure-логике.
-
-**Unit + E2E:** быстро (~0.5 секунд unit), изолированно тестирует модели, утилиты и генерацию XLSX. E2E проверяет интеграцию с реальным сайтом.
-
-**Решение: оба.** 31 unit-тест (мгновенные) + 8 E2E (полный браузер).
 
 ---
 
@@ -94,7 +83,7 @@ test_zadacha_pko_filbert/
 ### Linux / macOS / WSL / Git Bash
 
 ```bash
-# Первый запуск — установка всего
+# Первый запуск — установка окружения и всех зависимостей
 ./run.sh init
 
 # Запуск сценария
